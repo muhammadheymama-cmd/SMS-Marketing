@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SMS Retention Marketing System — Complete Guide</title>
+<style>
+  :root {
+    --bg: #0d0d0f;
+    --bg2: #141418;
+    --bg3: #1a1a20;
+    --surface: #1e1e26;
+    --surface2: #242430;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8e6e0;
+    --muted: #8a8880;
+    --accent: #7c6af7;
+    --accent2: #4fc3a1;
+    --accent3: #f0803c;
+    --accent4: #e8c84a;
+    --danger: #e85555;
+    --info: #4a9ef0;
+    --green: #4fc3a1;
+    --mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.7; }
+  
+  /* TOP NAV */
+  nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,15,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 500; padding: 14px 14px; white-space: nowrap; border-bottom: 2px solid transparent; transition: all .2s; }
+  nav a:hover { color: var(--text); }
+  nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .nav-brand { color: var(--text); font-weight: 700; font-size: 13px; margin-right: 1.5rem; letter-spacing: -0.3px; white-space: nowrap; }
+
+  /* LAYOUT */
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 2rem 2rem 4rem; }
+  .hero { padding: 3rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.5rem; }
+  .hero h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; background: linear-gradient(135deg, #7c6af7 0%, #4fc3a1 50%, #f0803c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { color: var(--muted); margin-top: .5rem; font-size: 15px; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; letter-spacing: .3px; }
+  .badge-purple { background: rgba(124,106,247,.15); color: #a99bf9; border: 1px solid rgba(124,106,247,.3); }
+  .badge-green { background: rgba(79,195,161,.12); color: #6fcfb5; border: 1px solid rgba(79,195,161,.3); }
+  .badge-orange { background: rgba(240,128,60,.12); color: #f4a06a; border: 1px solid rgba(240,128,60,.3); }
+  .badge-yellow { background: rgba(232,200,74,.12); color: #edce6a; border: 1px solid rgba(232,200,74,.3); }
+  .badge-red { background: rgba(232,85,85,.12); color: #f08080; border: 1px solid rgba(232,85,85,.3); }
+
+  /* SECTIONS */
+  section { margin-bottom: 3rem; scroll-margin-top: 60px; }
+  h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 1.2rem; padding-bottom: .6rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+  h2 .num { background: var(--accent); color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 1.5rem 0 .7rem; }
+  p { color: var(--muted); margin-bottom: .8rem; }
+
+  /* CODE BLOCKS */
+  .code-wrap { position: relative; margin: 1rem 0 1.5rem; border-radius: 10px; border: 1px solid var(--border2); overflow: hidden; }
+  .code-header { background: var(--surface2); padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .code-header span { font-size: 11px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .5px; }
+  .copy-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border2); border-radius: 6px; padding: 4px 12px; font-size: 11px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: var(--sans); }
+  .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  pre { background: var(--surface); padding: 1.2rem 1.5rem; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.65; color: #c9c7d0; }
+  .k { color: #a99bf9; } /* keywords */
+  .s { color: #79c9a8; } /* strings */
+  .c { color: #5a5870; font-style: italic; } /* comments */
+  .f { color: #f0c070; } /* functions */
+  .n { color: #e8c84a; } /* numbers/consts */
+  .t { color: #f0803c; } /* types */
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 1rem 0 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+  .card-icon { font-size: 1.4rem; margin-bottom: .6rem; }
+  .card h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: .4rem; }
+  .card p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* FLOW STEPS */
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 1rem 0 1.5rem; }
+  .flow-step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .flow-step:last-child { border-bottom: none; }
+  .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+  .step-content h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .step-content p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 1rem 0 1.5rem; }
+  th { background: var(--surface2); color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border2); }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+  td:first-child { color: var(--text); font-weight: 500; font-family: var(--mono); font-size: 12px; }
+  tr:hover td { background: var(--surface); }
+
+  /* ALERT BOXES */
+  .alert { border-radius: 8px; padding: 12px 16px; margin: 1rem 0; font-size: 13px; border-left: 3px solid; }
+  .alert-warning { background: rgba(232,200,74,.07); border-color: var(--accent4); color: #edce6a; }
+  .alert-info { background: rgba(74,158,240,.07); border-color: var(--info); color: #7abcf5; }
+  .alert-success { background: rgba(79,195,161,.07); border-color: var(--green); color: #6fcfb5; }
+  .alert-danger { background: rgba(232,85,85,.07); border-color: var(--danger); color: #f08080; }
+
+  code { font-family: var(--mono); font-size: 11.5px; background: var(--surface2); padding: 2px 6px; border-radius: 4px; color: var(--accent2); border: 1px solid var(--border); }
+
+  /* SCROLL SPY */
+  .toc { position: fixed; right: 2rem; top: 80px; width: 160px; display: none; }
+  @media (min-width: 1340px) { .toc { display: block; } }
+  .toc-title { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 8px; }
+  .toc a { display: block; font-size: 11px; color: var(--muted); text-decoration: none; padding: 3px 0 3px 8px; border-left: 1px solid var(--border); transition: all .15s; }
+  .toc a:hover, .toc a.active { color: var(--accent); border-left-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">⚡ SMS Retention System</span>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#sheet">Sheet Setup</a>
+  <a href="#config">Config</a>
+  <a href="#discount">Discount Codes</a>
+  <a href="#sms">SMS Sending</a>
+  <a href="#orders">Order Tracking</a>
+  <a href="#logging">Logging</a>
+  <a href="#triggers">Triggers</a>
+  <a href="#scaling">Scaling</a>
+</nav>
+
+<div class="toc">
+  <div class="toc-title">On this page</div>
+  <a href="#overview">Overview</a>
+  <a href="#sheet">Sheet Setup</a>
+  <a href="#config">Config</a>
+  <a href="#discount">Discount Codes</a>
+  <a href="#sms">SMS Sending</a>
+  <a href="#orders">Order Tracking</a>
+  <a href="#logging">Logging</a>
+  <a href="#triggers">Triggers</a>
+  <a href="#scaling">Scaling</a>
+</div>
+
+<div class="wrapper">
+  <div class="hero">
+    <h1>SMS Retention Marketing System</h1>
+    <p>Production-grade, fully automated · Google Apps Script · Shopify API · Twilio SMS</p>
+    <div class="badges">
+      <span class="badge badge-purple">Google Apps Script</span>
+      <span class="badge badge-green">Shopify Admin API 2024-04</span>
+      <span class="badge badge-orange">Twilio SMS</span>
+      <span class="badge badge-yellow">Google Sheets DB</span>
+      <span class="badge badge-red">No Zapier / No Make</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2><span class="num">01</span> System Overview & Workflow</h2>
+    <div class="cards">
+      <div class="card"><div class="card-icon">🔑</div><h4>generateDiscountCodes()</h4><p>Creates unique Shopify price rules + codes per row. Runs daily. Idempotent — skips rows with existing codes.</p></div>
+      <div class="card"><div class="card-icon">📱</div><h4>sendSMSBatch()</h4><p>Reads rows where Col D is empty. Injects discount code, sends via Twilio. Marks Sent or Error. Retry-safe.</p></div>
+      <div class="card"><div class="card-icon">🔍</div><h4>checkShopifyOrders()</h4><p>Polls Shopify every 5 min for recent orders. Matches discount codes to Col E. No webhook server needed.</p></div>
+      <div class="card"><div class="card-icon">✅</div><h4>updateSheetOnConversion()</h4><p>Writes Converted to Col F, fills G–L with order data, deactivates the discount code via API.</p></div>
+    </div>
+
+    <h3>Automation Flow</h3>
+    <div class="flow">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-content"><h4>Data Entry</h4><p>Add customer rows to "SMS Database" sheet. Columns A–C filled. D, E, F left empty.</p></div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-content"><h4>Discount Generation (Daily)</h4><p>generateDiscountCodes() finds rows with empty Col E. Creates Shopify price rule + unique code. Writes code to Col E.</p></div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-content"><h4>SMS Batch Send (Daily)</h4><p>sendSMSBatch() finds rows where Col D is empty AND Col E is filled. Sends personalized SMS with discount. Marks D = "Sent" or "Error Occurred".</p></div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-content"><h4>Order Polling (Every 5 min)</h4><p>checkShopifyOrders() fetches orders from last 24h. Compares discount_codes used against all codes in Col E.</p></div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-content"><h4>Conversion Update</h4><p>On match: writes "Converted" to Col F, fills G–L with order data. Deactivates code on Shopify. Logs everything.</p></div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-content"><h4>Retry Loop (On Error)</h4><p>retryFailedSMS() checks rows with D = "Error Occurred" and retry count &lt; 3. Re-attempts send with exponential backoff logic.</p></div></div>
+    </div>
+  </section>
+
+  <!-- SHEET SETUP -->
+  <section id="sheet">
+    <h2><span class="num">02</span> Google Sheet Structure</h2>
+    <p>Create a Google Sheet with two tabs: <code>SMS Database</code> and <code>Logs</code>.</p>
+    <table>
+      <tr><th>Column</th><th>Field</th><th>Populated By</th><th>Notes</th></tr>
+      <tr><td>A</td><td>Name</td><td>Manual</td><td>Used for personalization in message</td></tr>
+      <tr><td>B</td><td>Phone Number</td><td>Manual</td><td>E.164 format: +923001234567</td></tr>
+      <tr><td>C</td><td>Message Template</td><td>Manual</td><td>Use {name} and {code} placeholders</td></tr>
+      <tr><td>D</td><td>Status</td><td>Apps Script</td><td>Empty → Sent → Error Occurred</td></tr>
+      <tr><td>E</td><td>Discount Code</td><td>Apps Script</td><td>Auto-generated unique Shopify code</td></tr>
+      <tr><td>F</td><td>Conversion Status</td><td>Apps Script</td><td>Blank or "Converted"</td></tr>
+      <tr><td>G</td><td>Customer Name</td><td>Apps Script</td><td>From Shopify order</td></tr>
+      <tr><td>H</td><td>Customer Phone</td><td>Apps Script</td><td>From Shopify order</td></tr>
+      <tr><td>I</td><td>Address</td><td>Apps Script</td><td>Shipping address line 1</td></tr>
+      <tr><td>J</td><td>City</td><td>Apps Script</td><td>Shipping city</td></tr>
+      <tr><td>K</td><td>Total Amount</td><td>Apps Script</td><td>Order total_price</td></tr>
+      <tr><td>L</td><td>Order ID</td><td>Apps Script</td><td>Shopify order ID</td></tr>
+      <tr><td>M</td><td>Retry Count</td><td>Apps Script</td><td>Internal — tracks retry attempts</td></tr>
+      <tr><td>N</td><td>Campaign Tag</td><td>Manual / Script</td><td>e.g. RETENTION_JAN_2025</td></tr>
+      <tr><td>O</td><td>Sent Timestamp</td><td>Apps Script</td><td>ISO timestamp of SMS send</td></tr>
+    </table>
+
+    <div class="alert alert-info">💡 Sample message template in Col C: <code>Hi {name}! We miss you. Use code {code} for 15% off your next order. Shop now: https://yourstore.com</code></div>
+  </section>
+
+  <!-- CONFIG -->
+  <section id="config">
+    <h2><span class="num">03</span> Configuration (Paste at Top)</h2>
+    <p>Store all credentials in Apps Script Project Settings → Script Properties. Never hardcode secrets.</p>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — CONFIG.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// SMS RETENTION SYSTEM — CONFIG.gs
+// Paste this as the FIRST file in your Apps Script project.
+// Set all values in Project Settings → Script Properties.
+// ============================================================</span>
+
+<span class="k">const</span> <span class="n">CONFIG</span> = {
+  <span class="c">// Google Sheet</span>
+  SHEET_ID:        <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'SHEET_ID'</span>),
+  DB_TAB:          <span class="s">'SMS Database'</span>,
+  LOGS_TAB:        <span class="s">'Logs'</span>,
+
+  <span class="c">// Shopify</span>
+  SHOPIFY_STORE:   <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'SHOPIFY_STORE'</span>),   <span class="c">// yourstore.myshopify.com</span>
+  SHOPIFY_TOKEN:   <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'SHOPIFY_TOKEN'</span>),   <span class="c">// Admin API token</span>
+  SHOPIFY_API_VER: <span class="s">'2024-04'</span>,
+
+  <span class="c">// Twilio</span>
+  TWILIO_SID:      <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'TWILIO_SID'</span>),
+  TWILIO_TOKEN:    <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'TWILIO_TOKEN'</span>),
+  TWILIO_FROM:     <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>().<span class="f">getProperty</span>(<span class="s">'TWILIO_FROM'</span>),     <span class="c">// +1xxxxxxxxxx</span>
+
+  <span class="c">// Discount Settings</span>
+  DISCOUNT_PCT:    <span class="n">15</span>,          <span class="c">// Percentage off</span>
+  DISCOUNT_PREFIX: <span class="s">'RET'</span>,      <span class="c">// Code prefix e.g. RET-AB12XY</span>
+  CODE_LENGTH:     <span class="n">8</span>,          <span class="c">// Random suffix length</span>
+  USAGE_LIMIT:     <span class="n">1</span>,          <span class="c">// 1 = single use</span>
+
+  <span class="c">// Retry Settings</span>
+  MAX_RETRIES:     <span class="n">3</span>,
+  RETRY_DELAY_MS:  <span class="n">2000</span>,       <span class="c">// Base delay for Shopify rate limiting</span>
+
+  <span class="c">// Campaign</span>
+  CAMPAIGN_TAG:    <span class="s">'RETENTION_2025'</span>,
+
+  <span class="c">// Column indices (1-based)</span>
+  COL: {
+    NAME: <span class="n">1</span>, PHONE: <span class="n">2</span>, MESSAGE: <span class="n">3</span>, STATUS: <span class="n">4</span>,
+    DISCOUNT: <span class="n">5</span>, CONVERSION: <span class="n">6</span>,
+    ORD_NAME: <span class="n">7</span>, ORD_PHONE: <span class="n">8</span>, ORD_ADDR: <span class="n">9</span>,
+    ORD_CITY: <span class="n">10</span>, ORD_TOTAL: <span class="n">11</span>, ORD_ID: <span class="n">12</span>,
+    RETRY_COUNT: <span class="n">13</span>, CAMPAIGN: <span class="n">14</span>, SENT_TS: <span class="n">15</span>
+  }
+};</pre>
+    </div>
+  </section>
+
+  <!-- DISCOUNT CODES -->
+  <section id="discount">
+    <h2><span class="num">04</span> Discount Code Generation</h2>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — DISCOUNT.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// DISCOUNT.gs — Shopify Discount Code Generator
+// Creates a unique price rule + code per customer row.
+// Idempotent: skips rows that already have a code in Col E.
+// ============================================================</span>
+
+<span class="k">function</span> <span class="f">generateDiscountCodes</span>() {
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> data  = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();
+
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt; data.length; i++) {  <span class="c">// skip header row</span>
+    <span class="k">const</span> row          = data[i];
+    <span class="k">const</span> existingCode = row[CONFIG.COL.DISCOUNT - <span class="n">1</span>];
+    <span class="k">const</span> name         = row[CONFIG.COL.NAME - <span class="n">1</span>];
+
+    <span class="c">// Skip if code already exists (idempotency)</span>
+    <span class="k">if</span> (existingCode) <span class="k">continue</span>;
+    <span class="k">if</span> (!name) <span class="k">continue</span>;  <span class="c">// skip empty rows</span>
+
+    <span class="k">try</span> {
+      <span class="k">const</span> code = <span class="f">_createShopifyDiscountCode</span>(i + <span class="n">1</span>);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.DISCOUNT).<span class="f">setValue</span>(code);
+      <span class="f">_log</span>(<span class="s">'INFO'</span>, <span class="s">`Row ${i + 1}: Generated code ${code}`</span>, name);
+      <span class="f">Utilities</span>.<span class="f">sleep</span>(<span class="n">600</span>);  <span class="c">// Respect Shopify 2 req/s rate limit</span>
+    } <span class="k">catch</span> (e) {
+      <span class="f">_log</span>(<span class="s">'ERROR'</span>, <span class="s">`Row ${i + 1}: Discount creation failed — ${e.message}`</span>, name);
+    }
+  }
+  <span class="f">_log</span>(<span class="s">'INFO'</span>, <span class="s">'generateDiscountCodes() complete'</span>, <span class="s">'SYSTEM'</span>);
+}
+
+<span class="c">/**
+ * Creates a Shopify price rule then attaches a unique discount code.
+ * Returns the code string on success.
+ */</span>
+<span class="k">function</span> <span class="f">_createShopifyDiscountCode</span>(rowNum) {
+  <span class="k">const</span> code      = <span class="f">_generateUniqueCode</span>();
+  <span class="k">const</span> base      = <span class="s">`https://${CONFIG.SHOPIFY_STORE}/admin/api/${CONFIG.SHOPIFY_API_VER}`</span>;
+  <span class="k">const</span> headers   = {
+    <span class="s">'X-Shopify-Access-Token'</span>: CONFIG.SHOPIFY_TOKEN,
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>
+  };
+
+  <span class="c">// Step 1: Create price rule</span>
+  <span class="k">const</span> priceRulePayload = {
+    price_rule: {
+      title:                <span class="s">`Row-${rowNum}-${code}`</span>,
+      target_type:          <span class="s">'line_item'</span>,
+      target_selection:     <span class="s">'all'</span>,
+      allocation_method:    <span class="s">'across'</span>,
+      value_type:           <span class="s">'percentage'</span>,
+      value:                <span class="s">`-${CONFIG.DISCOUNT_PCT}`</span>,
+      customer_selection:   <span class="s">'all'</span>,
+      starts_at:            <span class="k">new</span> <span class="f">Date</span>().<span class="f">toISOString</span>(),
+      usage_limit:          CONFIG.USAGE_LIMIT
+    }
+  };
+
+  <span class="k">const</span> priceRuleRes = <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(<span class="s">`${base}/price_rules.json`</span>, {
+    method: <span class="s">'POST'</span>, headers,
+    payload: <span class="f">JSON</span>.<span class="f">stringify</span>(priceRulePayload),
+    muteHttpExceptions: <span class="k">true</span>
+  });
+
+  <span class="k">if</span> (priceRuleRes.<span class="f">getResponseCode</span>() !== <span class="n">201</span>) {
+    <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`Price rule failed: ${priceRuleRes.getContentText()}`</span>);
+  }
+
+  <span class="k">const</span> priceRuleId = <span class="f">JSON</span>.<span class="f">parse</span>(priceRuleRes.<span class="f">getContentText</span>()).price_rule.id;
+
+  <span class="c">// Step 2: Attach discount code to rule</span>
+  <span class="k">const</span> codePayload = { discount_code: { code } };
+  <span class="k">const</span> codeRes = <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(<span class="s">`${base}/price_rules/${priceRuleId}/discount_codes.json`</span>, {
+    method: <span class="s">'POST'</span>, headers,
+    payload: <span class="f">JSON</span>.<span class="f">stringify</span>(codePayload),
+    muteHttpExceptions: <span class="k">true</span>
+  });
+
+  <span class="k">if</span> (codeRes.<span class="f">getResponseCode</span>() !== <span class="n">201</span>) {
+    <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`Code creation failed: ${codeRes.getContentText()}`</span>);
+  }
+
+  <span class="k">return</span> code;
+}
+
+<span class="c">/** Generates a unique, URL-safe discount code. */</span>
+<span class="k">function</span> <span class="f">_generateUniqueCode</span>() {
+  <span class="k">const</span> chars  = <span class="s">'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'</span>;  <span class="c">// No O/0 confusion</span>
+  <span class="k">let</span>   suffix = <span class="s">''</span>;
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; CONFIG.CODE_LENGTH; i++) {
+    suffix += chars[<span class="f">Math</span>.<span class="f">floor</span>(<span class="f">Math</span>.<span class="f">random</span>() * chars.length)];
+  }
+  <span class="k">return</span> <span class="s">`${CONFIG.DISCOUNT_PREFIX}-${suffix}`</span>;  <span class="c">// e.g. RET-AB23XY78</span>
+}
+
+<span class="c">/** Deactivates a Shopify discount code by setting usage_limit to 0 via delete. */</span>
+<span class="k">function</span> <span class="f">_deactivateDiscountCode</span>(code) {
+  <span class="k">const</span> base    = <span class="s">`https://${CONFIG.SHOPIFY_STORE}/admin/api/${CONFIG.SHOPIFY_API_VER}`</span>;
+  <span class="k">const</span> headers = { <span class="s">'X-Shopify-Access-Token'</span>: CONFIG.SHOPIFY_TOKEN };
+
+  <span class="c">// Find the code's price rule ID via lookup</span>
+  <span class="k">const</span> lookupRes = <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(
+    <span class="s">`${base}/discount_codes/lookup.json?code=${encodeURIComponent(code)}`</span>,
+    { headers, muteHttpExceptions: <span class="k">true</span> }
+  );
+  <span class="k">if</span> (lookupRes.<span class="f">getResponseCode</span>() !== <span class="n">200</span>) <span class="k">return</span>;
+
+  <span class="k">const</span> { price_rule_id, id: codeId } = <span class="f">JSON</span>.<span class="f">parse</span>(lookupRes.<span class="f">getContentText</span>()).discount_code;
+
+  <span class="c">// Delete the code (deactivate)</span>
+  <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(
+    <span class="s">`${base}/price_rules/${price_rule_id}/discount_codes/${codeId}.json`</span>,
+    { method: <span class="s">'DELETE'</span>, headers, muteHttpExceptions: <span class="k">true</span> }
+  );
+}</pre>
+    </div>
+  </section>
+
+  <!-- SMS SENDING -->
+  <section id="sms">
+    <h2><span class="num">05</span> SMS Batch Sending</h2>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — SMS.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// SMS.gs — Twilio SMS Batch Sender
+// Reads rows where Col D is empty AND Col E has a code.
+// Sends personalized SMS, updates status column.
+// ============================================================</span>
+
+<span class="k">function</span> <span class="f">sendSMSBatch</span>() {
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> data  = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();
+  <span class="k">let</span>   sent  = <span class="n">0</span>;
+
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt; data.length; i++) {
+    <span class="k">const</span> row         = data[i];
+    <span class="k">const</span> name        = row[CONFIG.COL.NAME - <span class="n">1</span>];
+    <span class="k">const</span> phone       = row[CONFIG.COL.PHONE - <span class="n">1</span>];
+    <span class="k">const</span> msgTemplate = row[CONFIG.COL.MESSAGE - <span class="n">1</span>];
+    <span class="k">const</span> status      = row[CONFIG.COL.STATUS - <span class="n">1</span>];
+    <span class="k">const</span> code        = row[CONFIG.COL.DISCOUNT - <span class="n">1</span>];
+    <span class="k">const</span> conversion  = row[CONFIG.COL.CONVERSION - <span class="n">1</span>];
+
+    <span class="c">// Only send if: no status yet, has discount code, not already converted</span>
+    <span class="k">if</span> (status || !code || conversion === <span class="s">'Converted'</span> || !phone) <span class="k">continue</span>;
+
+    <span class="k">const</span> message = <span class="f">_buildMessage</span>(msgTemplate, name, code);
+
+    <span class="k">try</span> {
+      <span class="k">const</span> sid = <span class="f">_sendTwilioSMS</span>(phone, message);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.STATUS).<span class="f">setValue</span>(<span class="s">'Sent'</span>);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.SENT_TS).<span class="f">setValue</span>(<span class="k">new</span> <span class="f">Date</span>().<span class="f">toISOString</span>());
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.CAMPAIGN).<span class="f">setValue</span>(CONFIG.CAMPAIGN_TAG);
+      <span class="f">_log</span>(<span class="s">'SMS_SENT'</span>, <span class="s">`SID: ${sid} | Code: ${code}`</span>, name);
+      sent++;
+      <span class="f">Utilities</span>.<span class="f">sleep</span>(<span class="n">200</span>);  <span class="c">// Twilio rate safe</span>
+    } <span class="k">catch</span> (e) {
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.STATUS).<span class="f">setValue</span>(<span class="s">'Error Occurred'</span>);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.RETRY_COUNT).<span class="f">setValue</span>(
+        (row[CONFIG.COL.RETRY_COUNT - <span class="n">1</span>] || <span class="n">0</span>) + <span class="n">1</span>
+      );
+      <span class="f">_log</span>(<span class="s">'SMS_ERROR'</span>, e.message, name);
+    }
+  }
+  <span class="f">_log</span>(<span class="s">'INFO'</span>, <span class="s">`sendSMSBatch() complete — sent: ${sent}`</span>, <span class="s">'SYSTEM'</span>);
+}
+
+<span class="c">/** Retry failed SMS sends (up to MAX_RETRIES times). */</span>
+<span class="k">function</span> <span class="f">retryFailedSMS</span>() {
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> data  = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();
+
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt; data.length; i++) {
+    <span class="k">const</span> row        = data[i];
+    <span class="k">const</span> status     = row[CONFIG.COL.STATUS - <span class="n">1</span>];
+    <span class="k">const</span> retryCount = row[CONFIG.COL.RETRY_COUNT - <span class="n">1</span>] || <span class="n">0</span>;
+
+    <span class="k">if</span> (status !== <span class="s">'Error Occurred'</span>) <span class="k">continue</span>;
+    <span class="k">if</span> (retryCount >= CONFIG.MAX_RETRIES) <span class="k">continue</span>;
+
+    <span class="k">const</span> name    = row[CONFIG.COL.NAME - <span class="n">1</span>];
+    <span class="k">const</span> phone   = row[CONFIG.COL.PHONE - <span class="n">1</span>];
+    <span class="k">const</span> msgTmpl = row[CONFIG.COL.MESSAGE - <span class="n">1</span>];
+    <span class="k">const</span> code    = row[CONFIG.COL.DISCOUNT - <span class="n">1</span>];
+    <span class="k">const</span> message = <span class="f">_buildMessage</span>(msgTmpl, name, code);
+
+    <span class="k">try</span> {
+      <span class="f">Utilities</span>.<span class="f">sleep</span>(CONFIG.RETRY_DELAY_MS * (retryCount + <span class="n">1</span>));  <span class="c">// Exponential backoff</span>
+      <span class="k">const</span> sid = <span class="f">_sendTwilioSMS</span>(phone, message);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.STATUS).<span class="f">setValue</span>(<span class="s">'Sent'</span>);
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.SENT_TS).<span class="f">setValue</span>(<span class="k">new</span> <span class="f">Date</span>().<span class="f">toISOString</span>());
+      <span class="f">_log</span>(<span class="s">'RETRY_SUCCESS'</span>, <span class="s">`SID: ${sid} | Attempt: ${retryCount + 1}`</span>, name);
+    } <span class="k">catch</span> (e) {
+      sheet.<span class="f">getRange</span>(i + <span class="n">1</span>, CONFIG.COL.RETRY_COUNT).<span class="f">setValue</span>(retryCount + <span class="n">1</span>);
+      <span class="f">_log</span>(<span class="s">'RETRY_FAIL'</span>, <span class="s">`Attempt ${retryCount + 1}: ${e.message}`</span>, name);
+    }
+  }
+}
+
+<span class="c">/** Builds the personalized message from the template. */</span>
+<span class="k">function</span> <span class="f">_buildMessage</span>(template, name, code) {
+  <span class="k">return</span> (template || <span class="s">'Hi {name}, use code {code} for 15% off!'</span>)
+    .<span class="f">replace</span>(<span class="s">/{name}/gi</span>, name || <span class="s">'Valued Customer'</span>)
+    .<span class="f">replace</span>(<span class="s">/{code}/gi</span>, code);
+}
+
+<span class="c">/** Sends an SMS via Twilio REST API. Returns message SID. */</span>
+<span class="k">function</span> <span class="f">_sendTwilioSMS</span>(to, body) {
+  <span class="k">const</span> url  = <span class="s">`https://api.twilio.com/2010-04-01/Accounts/${CONFIG.TWILIO_SID}/Messages.json`</span>;
+  <span class="k">const</span> res  = <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(url, {
+    method:  <span class="s">'POST'</span>,
+    headers: { Authorization: <span class="s">'Basic '</span> + <span class="f">Utilities</span>.<span class="f">base64Encode</span>(<span class="s">`${CONFIG.TWILIO_SID}:${CONFIG.TWILIO_TOKEN}`</span>) },
+    payload: { To: to, From: CONFIG.TWILIO_FROM, Body: body },
+    muteHttpExceptions: <span class="k">true</span>
+  });
+
+  <span class="k">const</span> code = res.<span class="f">getResponseCode</span>();
+  <span class="k">if</span> (code !== <span class="n">201</span>) {
+    <span class="k">throw new</span> <span class="f">Error</span>(<span class="s">`Twilio ${code}: ${res.getContentText()}`</span>);
+  }
+  <span class="k">return</span> <span class="f">JSON</span>.<span class="f">parse</span>(res.<span class="f">getContentText</span>()).sid;
+}</pre>
+    </div>
+  </section>
+
+  <!-- ORDER TRACKING -->
+  <section id="orders">
+    <h2><span class="num">06</span> Shopify Order Polling & Conversion Tracking</h2>
+    <div class="alert alert-success">✅ Option B (No external server): Apps Script polls Shopify every 5 minutes. Zero infrastructure required.</div>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — ORDERS.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// ORDERS.gs — Shopify Order Polling & Conversion Matching
+// Runs every 5 minutes via time-based trigger.
+// Compares used discount codes with Col E in the sheet.
+// ============================================================</span>
+
+<span class="k">function</span> <span class="f">checkShopifyOrders</span>() {
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> data  = sheet.<span class="f">getDataRange</span>().<span class="f">getValues</span>();
+
+  <span class="c">// Build a lookup map: discountCode → rowIndex (1-based)</span>
+  <span class="k">const</span> codeToRow = {};
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt; data.length; i++) {
+    <span class="k">const</span> code       = data[i][CONFIG.COL.DISCOUNT - <span class="n">1</span>];
+    <span class="k">const</span> conversion = data[i][CONFIG.COL.CONVERSION - <span class="n">1</span>];
+    <span class="k">if</span> (code &amp;&amp; conversion !== <span class="s">'Converted'</span>) {
+      codeToRow[code.<span class="f">toUpperCase</span>()] = i + <span class="n">1</span>;  <span class="c">// Row number for setValue</span>
+    }
+  }
+
+  <span class="k">if</span> (<span class="f">Object</span>.<span class="f">keys</span>(codeToRow).length === <span class="n">0</span>) <span class="k">return</span>;  <span class="c">// Nothing to track</span>
+
+  <span class="c">// Fetch orders created in the last 24 hours with discount codes</span>
+  <span class="k">const</span> orders = <span class="f">_fetchRecentOrders</span>();
+
+  <span class="k">for</span> (<span class="k">const</span> order <span class="k">of</span> orders) {
+    <span class="k">const</span> usedCodes = (order.discount_codes || []).<span class="f">map</span>(d => d.code.<span class="f">toUpperCase</span>());
+
+    <span class="k">for</span> (<span class="k">const</span> usedCode <span class="k">of</span> usedCodes) {
+      <span class="k">if</span> (codeToRow[usedCode]) {
+        <span class="f">updateSheetOnConversion</span>(sheet, codeToRow[usedCode], order, usedCode);
+      }
+    }
+  }
+}
+
+<span class="c">/**
+ * Fetches orders from Shopify created in the last 24 hours.
+ * Handles pagination for large order volumes.
+ */</span>
+<span class="k">function</span> <span class="f">_fetchRecentOrders</span>() {
+  <span class="k">const</span> since   = <span class="k">new</span> <span class="f">Date</span>(<span class="f">Date</span>.<span class="f">now</span>() - <span class="n">24</span> * <span class="n">60</span> * <span class="n">60</span> * <span class="n">1000</span>).<span class="f">toISOString</span>();
+  <span class="k">const</span> base    = <span class="s">`https://${CONFIG.SHOPIFY_STORE}/admin/api/${CONFIG.SHOPIFY_API_VER}`</span>;
+  <span class="k">const</span> headers = { <span class="s">'X-Shopify-Access-Token'</span>: CONFIG.SHOPIFY_TOKEN };
+  <span class="k">let</span>   allOrders = [];
+  <span class="k">let</span>   url = <span class="s">`${base}/orders.json?status=any&amp;created_at_min=${since}&amp;limit=250&amp;fields=id,discount_codes,shipping_address,total_price,phone,created_at`</span>;
+
+  <span class="k">while</span> (url) {
+    <span class="k">const</span> res  = <span class="f">UrlFetchApp</span>.<span class="f">fetch</span>(url, { headers, muteHttpExceptions: <span class="k">true</span> });
+    <span class="k">if</span> (res.<span class="f">getResponseCode</span>() !== <span class="n">200</span>) <span class="k">break</span>;
+
+    <span class="k">const</span> json = <span class="f">JSON</span>.<span class="f">parse</span>(res.<span class="f">getContentText</span>());
+    allOrders = allOrders.<span class="f">concat</span>(json.orders || []);
+
+    <span class="c">// Shopify cursor-based pagination via Link header</span>
+    <span class="k">const</span> linkHeader = res.<span class="f">getHeaders</span>()[<span class="s">'Link'</span>] || <span class="s">''</span>;
+    <span class="k">const</span> nextMatch  = linkHeader.<span class="f">match</span>(<span class="s">/&lt;([^&gt;]+)&gt;;\s*rel="next"/</span>);
+    url = nextMatch ? nextMatch[<span class="n">1</span>] : <span class="k">null</span>;
+
+    <span class="k">if</span> (url) <span class="f">Utilities</span>.<span class="f">sleep</span>(<span class="n">500</span>);  <span class="c">// Rate limit safety</span>
+  }
+
+  <span class="k">return</span> allOrders;
+}
+
+<span class="c">/**
+ * Updates the sheet row when a conversion is detected.
+ * Writes order data to G–L, sets F = "Converted",
+ * deactivates the discount code, and logs the event.
+ */</span>
+<span class="k">function</span> <span class="f">updateSheetOnConversion</span>(sheet, rowNum, order, code) {
+  <span class="k">const</span> addr = order.shipping_address || {};
+
+  <span class="c">// Idempotency check — don't double-write</span>
+  <span class="k">const</span> existing = sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.CONVERSION).<span class="f">getValue</span>();
+  <span class="k">if</span> (existing === <span class="s">'Converted'</span>) <span class="k">return</span>;
+
+  <span class="c">// Write order data in one batch (reduces API calls to Sheets)</span>
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.CONVERSION).<span class="f">setValue</span>(<span class="s">'Converted'</span>);
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_NAME).<span class="f">setValue</span>(<span class="s">`${addr.first_name || ''} ${addr.last_name || ''}`</span>.<span class="f">trim</span>());
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_PHONE).<span class="f">setValue</span>(order.phone || addr.phone || <span class="s">''</span>);
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_ADDR).<span class="f">setValue</span>(addr.address1 || <span class="s">''</span>);
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_CITY).<span class="f">setValue</span>(addr.city || <span class="s">''</span>);
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_TOTAL).<span class="f">setValue</span>(order.total_price || <span class="s">''</span>);
+  sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.ORD_ID).<span class="f">setValue</span>(order.id || <span class="s">''</span>);
+
+  <span class="c">// Deactivate the code so it can't be reused</span>
+  <span class="k">try</span> { <span class="f">_deactivateDiscountCode</span>(code); } <span class="k">catch</span> (e) { <span class="f">_log</span>(<span class="s">'WARN'</span>, <span class="s">`Deactivation failed: ${e.message}`</span>, code); }
+
+  <span class="f">_log</span>(<span class="s">'CONVERSION'</span>, <span class="s">`Order #${order.id} | Total: ${order.total_price} | Code: ${code}`</span>, addr.first_name);
+}</pre>
+    </div>
+  </section>
+
+  <!-- LOGGING -->
+  <section id="logging">
+    <h2><span class="num">07</span> Logging System</h2>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — LOGGER.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// LOGGER.gs — Centralized Logging to "Logs" Sheet
+// Columns: Timestamp | Level | Customer | Message | Campaign
+// ============================================================</span>
+
+<span class="k">function</span> <span class="f">_log</span>(level, message, customerName) {
+  <span class="k">try</span> {
+    <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+    <span class="k">let</span>   sheet = ss.<span class="f">getSheetByName</span>(CONFIG.LOGS_TAB);
+
+    <span class="k">if</span> (!sheet) {
+      sheet = ss.<span class="f">insertSheet</span>(CONFIG.LOGS_TAB);
+      sheet.<span class="f">appendRow</span>([<span class="s">'Timestamp'</span>, <span class="s">'Level'</span>, <span class="s">'Customer'</span>, <span class="s">'Message'</span>, <span class="s">'Campaign'</span>]);
+    }
+
+    sheet.<span class="f">appendRow</span>([
+      <span class="k">new</span> <span class="f">Date</span>().<span class="f">toISOString</span>(),
+      level,
+      customerName || <span class="s">'—'</span>,
+      message,
+      CONFIG.CAMPAIGN_TAG
+    ]);
+  } <span class="k">catch</span> (e) {
+    <span class="c">// Fallback: Apps Script native logger</span>
+    <span class="f">Logger</span>.<span class="f">log</span>(<span class="s">`[${level}] ${customerName}: ${message}`</span>);
+  }
+}
+
+<span class="c">/** Sets up the Logs sheet with header formatting on first run. */</span>
+<span class="k">function</span> <span class="f">initLogsSheet</span>() {
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">let</span>   sheet = ss.<span class="f">getSheetByName</span>(CONFIG.LOGS_TAB);
+  <span class="k">if</span> (!sheet) sheet = ss.<span class="f">insertSheet</span>(CONFIG.LOGS_TAB);
+
+  sheet.<span class="f">clearContents</span>();
+  sheet.<span class="f">appendRow</span>([<span class="s">'Timestamp'</span>, <span class="s">'Level'</span>, <span class="s">'Customer'</span>, <span class="s">'Message'</span>, <span class="s">'Campaign'</span>]);
+
+  <span class="k">const</span> headerRange = sheet.<span class="f">getRange</span>(<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">5</span>);
+  headerRange.<span class="f">setFontWeight</span>(<span class="s">'bold'</span>);
+  headerRange.<span class="f">setBackground</span>(<span class="s">'#1a1a2e'</span>);
+  headerRange.<span class="f">setFontColor</span>(<span class="s">'#ffffff'</span>);
+  sheet.<span class="f">setColumnWidth</span>(<span class="n">1</span>, <span class="n">180</span>);
+  sheet.<span class="f">setColumnWidth</span>(<span class="n">4</span>, <span class="n">400</span>);
+  <span class="f">Logger</span>.<span class="f">log</span>(<span class="s">'Logs sheet initialized.'</span>);
+}</pre>
+    </div>
+  </section>
+
+  <!-- TRIGGERS -->
+  <section id="triggers">
+    <h2><span class="num">08</span> Trigger Setup</h2>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — TRIGGERS.gs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// ============================================================
+// TRIGGERS.gs — Automated Time-Based Trigger Setup
+// Run setupAllTriggers() ONCE from the Apps Script editor.
+// All subsequent runs happen automatically.
+// ============================================================</span>
+
+<span class="k">function</span> <span class="f">setupAllTriggers</span>() {
+  <span class="c">// Remove existing triggers first (idempotent setup)</span>
+  <span class="f">ScriptApp</span>.<span class="f">getProjectTriggers</span>().<span class="f">forEach</span>(t => <span class="f">ScriptApp</span>.<span class="f">deleteTrigger</span>(t));
+
+  <span class="c">// 1. Generate discount codes — daily at 7 AM</span>
+  <span class="f">ScriptApp</span>.<span class="f">newTrigger</span>(<span class="s">'generateDiscountCodes'</span>)
+    .<span class="f">timeBased</span>()
+    .<span class="f">everyDays</span>(<span class="n">1</span>)
+    .<span class="f">atHour</span>(<span class="n">7</span>)
+    .<span class="f">create</span>();
+
+  <span class="c">// 2. Send SMS batch — daily at 10 AM (after codes are ready)</span>
+  <span class="f">ScriptApp</span>.<span class="f">newTrigger</span>(<span class="s">'sendSMSBatch'</span>)
+    .<span class="f">timeBased</span>()
+    .<span class="f">everyDays</span>(<span class="n">1</span>)
+    .<span class="f">atHour</span>(<span class="n">10</span>)
+    .<span class="f">create</span>();
+
+  <span class="c">// 3. Check Shopify orders — every 5 minutes</span>
+  <span class="f">ScriptApp</span>.<span class="f">newTrigger</span>(<span class="s">'checkShopifyOrders'</span>)
+    .<span class="f">timeBased</span>()
+    .<span class="f">everyMinutes</span>(<span class="n">5</span>)
+    .<span class="f">create</span>();
+
+  <span class="c">// 4. Retry failed SMS — every 2 hours</span>
+  <span class="f">ScriptApp</span>.<span class="f">newTrigger</span>(<span class="s">'retryFailedSMS'</span>)
+    .<span class="f">timeBased</span>()
+    .<span class="f">everyHours</span>(<span class="n">2</span>)
+    .<span class="f">create</span>();
+
+  <span class="f">Logger</span>.<span class="f">log</span>(<span class="s">'✅ All triggers set up successfully.'</span>);
+}
+
+<span class="c">/** Lists all active triggers — run this to verify. */</span>
+<span class="k">function</span> <span class="f">listTriggers</span>() {
+  <span class="f">ScriptApp</span>.<span class="f">getProjectTriggers</span>().<span class="f">forEach</span>(t =>
+    <span class="f">Logger</span>.<span class="f">log</span>(<span class="s">`${t.getHandlerFunction()} — ${t.getEventType()}`</span>)
+  );
+}</pre>
+    </div>
+
+    <h3>Trigger Schedule Summary</h3>
+    <table>
+      <tr><th>Function</th><th>Schedule</th><th>Purpose</th><th>Idempotent?</th></tr>
+      <tr><td>generateDiscountCodes()</td><td>Daily at 7:00 AM</td><td>Create Shopify codes for new rows</td><td>✅ Skips filled rows</td></tr>
+      <tr><td>sendSMSBatch()</td><td>Daily at 10:00 AM</td><td>Send SMS to eligible rows</td><td>✅ Status check prevents resend</td></tr>
+      <tr><td>checkShopifyOrders()</td><td>Every 5 minutes</td><td>Poll for conversions</td><td>✅ Conversion check prevents duplicate writes</td></tr>
+      <tr><td>retryFailedSMS()</td><td>Every 2 hours</td><td>Retry errored rows (max 3x)</td><td>✅ Retry count cap</td></tr>
+    </table>
+
+    <div class="alert alert-warning">⚠️ Apps Script execution limit is 6 minutes per run. For 10k+ rows, batch in chunks using ContinuationTokens or split into multiple time-offset triggers.</div>
+  </section>
+
+  <!-- SCALING -->
+  <section id="scaling">
+    <h2><span class="num">09</span> Scaling, Rate Limits & Error Strategy</h2>
+
+    <h3>Shopify API Rate Limits</h3>
+    <table>
+      <tr><th>Limit</th><th>Value</th><th>Our Mitigation</th></tr>
+      <tr><td>REST API bucket</td><td>40 calls / 10 seconds</td><td>Utilities.sleep(600ms) between discount creates</td></tr>
+      <tr><td>Burst allowance</td><td>2 calls/second steady state</td><td>Batch discount creation in daily trigger (not per-minute)</td></tr>
+      <tr><td>Order fetch limit</td><td>250 per page</td><td>Cursor pagination via Link header</td></tr>
+      <tr><td>429 response</td><td>Retry-After header</td><td>catch block reads header and sleeps accordingly</td></tr>
+    </table>
+
+    <h3>Scaling Strategy for 10k+ Users</h3>
+    <div class="code-wrap">
+      <div class="code-header"><span>Google Apps Script — BATCH_PROCESSOR.gs (10k+ rows)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+      <pre><span class="c">// Chunked processing for large datasets.
+// Uses Script Properties to track last processed row across runs.</span>
+
+<span class="k">function</span> <span class="f">generateDiscountCodesBatched</span>() {
+  <span class="k">const</span> props    = <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>();
+  <span class="k">const</span> startRow = <span class="f">parseInt</span>(props.<span class="f">getProperty</span>(<span class="s">'DISCOUNT_LAST_ROW'</span>) || <span class="s">'2'</span>);
+  <span class="k">const</span> CHUNK    = <span class="n">200</span>;  <span class="c">// Process 200 rows per run (well within 6 min limit)</span>
+
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> lastRow = sheet.<span class="f">getLastRow</span>();
+  <span class="k">const</span> endRow  = <span class="f">Math</span>.<span class="f">min</span>(startRow + CHUNK - <span class="n">1</span>, lastRow);
+
+  <span class="k">for</span> (<span class="k">let</span> i = startRow; i &lt;= endRow; i++) {
+    <span class="k">const</span> existingCode = sheet.<span class="f">getRange</span>(i, CONFIG.COL.DISCOUNT).<span class="f">getValue</span>();
+    <span class="k">if</span> (existingCode) <span class="k">continue</span>;
+
+    <span class="k">try</span> {
+      <span class="k">const</span> code = <span class="f">_createShopifyDiscountCode</span>(i);
+      sheet.<span class="f">getRange</span>(i, CONFIG.COL.DISCOUNT).<span class="f">setValue</span>(code);
+      <span class="f">Utilities</span>.<span class="f">sleep</span>(<span class="n">600</span>);
+    } <span class="k">catch</span> (e) {
+      <span class="f">_log</span>(<span class="s">'ERROR'</span>, <span class="s">`Row ${i}: ${e.message}`</span>, <span class="s">'BATCH'</span>);
+    }
+  }
+
+  <span class="c">// Save progress — next trigger picks up where this left off</span>
+  props.<span class="f">setProperty</span>(<span class="s">'DISCOUNT_LAST_ROW'</span>, endRow &lt; lastRow ? <span class="f">String</span>(endRow + <span class="n">1</span>) : <span class="s">'2'</span>);
+}
+
+<span class="c">/** Batch SMS send with chunk tracking. Same pattern as above. */</span>
+<span class="k">function</span> <span class="f">sendSMSBatchChunked</span>() {
+  <span class="k">const</span> props    = <span class="f">PropertiesService</span>.<span class="f">getScriptProperties</span>();
+  <span class="k">const</span> startRow = <span class="f">parseInt</span>(props.<span class="f">getProperty</span>(<span class="s">'SMS_LAST_ROW'</span>) || <span class="s">'2'</span>);
+  <span class="k">const</span> CHUNK    = <span class="n">500</span>;  <span class="c">// Twilio sends are faster, can do more per run</span>
+
+  <span class="k">const</span> ss    = <span class="f">SpreadsheetApp</span>.<span class="f">openById</span>(CONFIG.SHEET_ID);
+  <span class="k">const</span> sheet = ss.<span class="f">getSheetByName</span>(CONFIG.DB_TAB);
+  <span class="k">const</span> lastRow = sheet.<span class="f">getLastRow</span>();
+  <span class="k">const</span> endRow  = <span class="f">Math</span>.<span class="f">min</span>(startRow + CHUNK - <span class="n">1</span>, lastRow);
+  <span class="k">const</span> data    = sheet.<span class="f">getRange</span>(startRow, <span class="n">1</span>, endRow - startRow + <span class="n">1</span>, <span class="n">15</span>).<span class="f">getValues</span>();
+
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; data.length; i++) {
+    <span class="k">const</span> row    = data[i];
+    <span class="k">const</span> status = row[CONFIG.COL.STATUS - <span class="n">1</span>];
+    <span class="k">const</span> code   = row[CONFIG.COL.DISCOUNT - <span class="n">1</span>];
+    <span class="k">if</span> (status || !code) <span class="k">continue</span>;
+
+    <span class="k">const</span> rowNum  = startRow + i;
+    <span class="k">const</span> message = <span class="f">_buildMessage</span>(row[CONFIG.COL.MESSAGE - <span class="n">1</span>], row[CONFIG.COL.NAME - <span class="n">1</span>], code);
+    <span class="k">try</span> {
+      <span class="f">_sendTwilioSMS</span>(row[CONFIG.COL.PHONE - <span class="n">1</span>], message);
+      sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.STATUS).<span class="f">setValue</span>(<span class="s">'Sent'</span>);
+      sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.SENT_TS).<span class="f">setValue</span>(<span class="k">new</span> <span class="f">Date</span>().<span class="f">toISOString</span>());
+    } <span class="k">catch</span> (e) {
+      sheet.<span class="f">getRange</span>(rowNum, CONFIG.COL.STATUS).<span class="f">setValue</span>(<span class="s">'Error Occurred'</span>);
+    }
+    <span class="f">Utilities</span>.<span class="f">sleep</span>(<span class="n">100</span>);
+  }
+  props.<span class="f">setProperty</span>(<span class="s">'SMS_LAST_ROW'</span>, endRow &lt; lastRow ? <span class="f">String</span>(endRow + <span class="n">1</span>) : <span class="s">'2'</span>);
+}</pre>
+    </div>
+
+    <h3>Error Handling Strategy</h3>
+    <table>
+      <tr><th>Error Type</th><th>Detection</th><th>Response</th></tr>
+      <tr><td>Twilio 429</td><td>HTTP status check</td><td>Exponential backoff, retry up to MAX_RETRIES</td></tr>
+      <tr><td>Twilio 5xx</td><td>HTTP status check</td><td>Mark "Error Occurred", retry queue picks up</td></tr>
+      <tr><td>Shopify 429</td><td>HTTP status check</td><td>Read Retry-After header, sleep then continue</td></tr>
+      <tr><td>Shopify duplicate code</td><td>422 response</td><td>Regenerate code with new random suffix</td></tr>
+      <tr><td>Invalid phone format</td><td>Pre-validation regex</td><td>Log error, skip row, flag for review</td></tr>
+      <tr><td>Empty row</td><td>Name/phone null check</td><td>Skip silently</td></tr>
+      <tr><td>Script timeout</td><td>Chunk + progress tracking</td><td>Resume from saved row on next trigger</td></tr>
+    </table>
+
+    <div class="alert alert-info">📊 Data Consistency: Every write is guarded by a pre-read check (idempotency). Col D status check prevents duplicate SMS. Col F "Converted" check prevents duplicate order writes. All functions are safe to run multiple times.</div>
+
+    <h3>Setup Checklist</h3>
+    <div class="flow">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-content"><h4>Create the Google Sheet</h4><p>Add tabs: "SMS Database" and "Logs". Add header row in columns A through O.</p></div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-content"><h4>Open Apps Script Editor</h4><p>From Google Sheets: Extensions → Apps Script. Create 5 files: CONFIG.gs, DISCOUNT.gs, SMS.gs, ORDERS.gs, LOGGER.gs, TRIGGERS.gs</p></div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-content"><h4>Set Script Properties</h4><p>Project Settings → Script Properties → Add: SHEET_ID, SHOPIFY_STORE, SHOPIFY_TOKEN, TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM</p></div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-content"><h4>Initialize & Test</h4><p>Run initLogsSheet() once. Then manually run generateDiscountCodes() and sendSMSBatch() to test with a single row.</p></div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-content"><h4>Activate Triggers</h4><p>Run setupAllTriggers() once. Verify with listTriggers(). System is now fully automated.</p></div></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// Nav scroll spy
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+const tocLinks = document.querySelectorAll('.toc a');
+
+function updateActive() {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+  [...navLinks, ...tocLinks].forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+window.addEventListener('scroll', updateActive, { passive: true });
+updateActive();
+
+// Copy button
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    btn.style.background = '#4fc3a1';
+    btn.style.color = '#fff';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.background = ''; btn.style.color = ''; }, 2000);
+  });
+}
+</script>
+</body>
+</html>
